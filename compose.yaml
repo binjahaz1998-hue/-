@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wazifati
+      POSTGRES_USER: wazifati
+      POSTGRES_PASSWORD: wazifati
+    ports:
+      - "5432:5432"
+    volumes:
+      - wazifati_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wazifati -d wazifati"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  wazifati_db:
